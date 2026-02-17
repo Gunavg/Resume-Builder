@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Resume – ResumeForge</title>
+
+    <!-- Bootstrap & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+        }
+        .upload-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+        .drop-zone {
+            border: 3px dashed #667eea;
+            border-radius: 16px;
+            padding: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .drop-zone.dragover {
+            background: #f1f3ff;
+            border-color: #4a5bdc;
+        }
+        .drop-zone i {
+            font-size: 50px;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container d-flex align-items-center justify-content-center" style="min-height:100vh;">
+    <div class="col-md-6">
+        <div class="upload-card">
+
+            <h2 class="fw-bold mb-3">Upload Existing Resume</h2>
+            <p class="text-muted mb-4">
+                Drag & drop your resume or click to browse
+            </p>
+
+            <form method="POST" enctype="multipart/form-data" id="uploadForm">
+                <div class="drop-zone mb-4" id="dropZone">
+                    <i class="fas fa-cloud-upload-alt mb-3"></i>
+                    <h5>Drop your resume here</h5>
+                    <p class="text-muted">PDF, DOC, DOCX</p>
+                    <input type="file" name="resume" id="fileInput" hidden required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg w-100">
+                    <i class="fas fa-magic me-2"></i>Upload & Convert
+                </button>
+
+                <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary w-100 mt-3">
+                    ← Back to Dashboard
+                </a>
+            </form>
+
+            <p class="text-muted small mt-4">
+                ⚠️ AI resume parsing will be added later
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+    const dropZone = document.getElementById("dropZone");
+    const fileInput = document.getElementById("fileInput");
+    const form = document.getElementById("uploadForm");
+
+    dropZone.addEventListener("click", () => fileInput.click());
+
+    dropZone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropZone.classList.add("dragover");
+    });
+
+    dropZone.addEventListener("dragleave", () => {
+        dropZone.classList.remove("dragover");
+    });
+
+    dropZone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropZone.classList.remove("dragover");
+        fileInput.files = e.dataTransfer.files;
+        form.submit(); // 🔥 AUTO SUBMIT
+    });
+
+    fileInput.addEventListener("change", () => {
+        form.submit(); // 🔥 AUTO SUBMIT
+    });
+</script>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="mt-4">
+      {% for category, message in messages %}
+        <div class="alert alert-{{ 'success' if category == 'success' else 'warning' if 'warning' in category else 'danger' }} alert-dismissible fade show" role="alert">
+          <strong>
+            {% if 'Invalid PDF' in message or 'not a valid PDF' in message %}
+              ⚠️ Not a valid PDF file
+            {% elif 'success' in category %}
+              ✅ Success!
+            {% else %}
+              Error
+            {% endif %}
+          </strong><br>
+          {{ message }}
+          <ul class="mb-0 mt-2 small" style="padding-left: 1.2rem;">
+            <li>Make sure the file was created/exported as PDF (not renamed)</li>
+            <li>Try creating a new test PDF from Word or Google Docs</li>
+            <li>Supported: real PDF files only (not images, HTML, DOC saved wrongly)</li>
+          </ul>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+</html>

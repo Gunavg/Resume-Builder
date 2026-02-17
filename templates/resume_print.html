@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ resume.title }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; }
+        h1 { color: #1e3c72; text-align: center; }
+        h3 { color: #1e3c72; border-bottom: 2px solid #1e3c72; }
+        pre { margin: 20px 0; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <h1>{{ resume.personal_info.split('\n')[0] if resume.personal_info else 'Resume' }}</h1>
+    <pre>{{ resume.personal_info }}</pre>
+    {% if resume.education %}<h3>Education</h3><pre>{{ resume.education }}</pre>{% endif %}
+    {% if resume.experience %}<h3>Experience</h3><pre>{{ resume.experience }}</pre>{% endif %}
+    {% if resume.skills %}<h3>Skills</h3><pre>{{ resume.skills }}</pre>{% endif %}
+</body>
+</html>

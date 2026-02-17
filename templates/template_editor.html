@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ template.name }} Editor - ResumeForge</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background: #f8f9fa; }
+        .editor-sidebar { 
+            background: rgb(229, 239, 251); 
+            box-shadow: 4px 0 20px rgba(0,0,0,0.1); 
+            height: 100vh; 
+            overflow-y: auto;
+        }
+        .preview-area { 
+            background: rgb(71, 135, 247); 
+            box-shadow: -4px 0 20px rgba(0,0,0,0.1); 
+            height: 100vh; 
+            overflow-y: auto;
+        }
+        .form-floating input, .form-floating textarea {
+            border-radius: 12px;
+            border: 2px solid #0c0c0c;
+            padding: 20px;
+            font-size: 1.1rem;
+        }
+        .form-floating textarea { min-height: 120px; resize: vertical; }
+    </style>
+</head>
+<body>
+    <div class="d-flex">
+         <!-- LEFT: Editor Panel -->
+<div class="editor-sidebar p-4" style="width: 450px;">
+    <div class="mb-4">
+        <h3 class="fw-bold">
+            <i class="fas fa-edit me-2"></i>{{ template.name }}
+        </h3>
+        <p class="text-muted small">Fill your details for live preview</p>
+    </div>
+
+    <form method="POST">
+
+        <!-- Personal Details -->
+        <div class="mb-4">
+            <label class="form-label fw-bold fs-5 mb-3">👤 Personal Details</label>
+            <div class="form-floating">
+                <!-- ──── PASTE / REPLACE HERE ──── -->
+                <textarea class="form-control" name="personal_info" id="personal_info" rows="5">
+{{ session.get('parsed_resume', {}).get('personal_info', 'Enter your name, phone, email, location, LinkedIn...')|e }}
+                </textarea>
+                <!-- ─────────────────────────────── -->
+                <label for="personal_info">Name, Phone, Email, LinkedIn...</label>
+            </div>
+        </div>
+
+        <!-- Education -->
+        <div class="mb-4">
+            <label class="form-label fw-bold fs-5 mb-3">🎓 Education</label>
+            <div class="form-floating">
+                <!-- ──── PASTE / REPLACE HERE ──── -->
+                <textarea class="form-control" name="education" id="education" rows="5">
+{{ session.get('parsed_resume', {}).get('education', 'Your education details...')|e }}
+                </textarea>
+                <!-- ─────────────────────────────── -->
+                <label for="education">Education details...</label>
+            </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="mb-4">
+            <label class="form-label fw-bold fs-5 mb-3">💼 Experience</label>
+            <div class="form-floating">
+                <!-- ──── PASTE / REPLACE HERE ──── -->
+                <textarea class="form-control" name="experience" id="experience" rows="5">
+{{ session.get('parsed_resume', {}).get('experience', 'Your work experience...')|e }}
+                </textarea>
+                <!-- ─────────────────────────────── -->
+                <label for="experience">Work experience...</label>
+            </div>
+        </div>
+
+        <!-- Skills -->
+        <div class="mb-4">
+            <label class="form-label fw-bold fs-5 mb-3">🛠️ Skills</label>
+            <div class="form-floating">
+                <!-- ──── PASTE / REPLACE HERE ──── -->
+                <textarea class="form-control" name="skills" id="skills" rows="4">
+{{ session.get('parsed_resume', {}).get('skills', 'Python, React, SQL, Git...')|e }}
+                </textarea>
+                <!-- ─────────────────────────────── -->
+                <label for="skills">Skills (one per line)... </label>
+            </div>
+        </div>
+
+
+        <button type="submit" class="btn btn-primary w-100">
+            Save & Preview
+        </button>
+    </form>
+</div>
+        <!-- RIGHT: Live Preview -->
+        <div class="preview-area p-4 flex-grow-1">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <!-- ✅ FIXED: Use data attribute -->
+                <h4 class="fw-bold template-color-text-live">📄 Live Preview</h4>
+                <div>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-primary btn-sm me-2">
+                        <i class="fas fa-home"></i> Dashboard
+                    </a>
+                </div>
+            </div>
+
+            <!-- ✅ FIXED: Use data attribute for background -->
+            <div class="template-preview position-relative mx-auto" style="max-width: 800px;" data-template-color="{{ template.color }}">
+                <div id="preview-name" class="display-3 fw-bold mb-4 preview-text">Guna S</div>
+                
+                <div id="preview-personal" class="lead mb-5 preview-text lh-lg">
+                    Phone: +91-XXXXXXX<br>
+                    Email: guna@example.com<br>
+                    LinkedIn: linkedin.com/in/guna
+                </div>
+
+                <div id="preview-education" class="mb-5 preview-section" style="opacity: 0;">
+                    <h3 class="fw-bold mb-3 preview-section-title">🎓 Education</h3>
+                    <div class="preview-text lh-lg"></div>
+                </div>
+
+                <div id="preview-experience" class="mb-5 preview-section" style="opacity: 0;">
+                    <h3 class="fw-bold mb-3 preview-section-title">💼 Experience</h3>
+                    <div class="preview-text lh-lg"></div>
+                </div>
+
+                <div id="preview-skills" class="preview-section" style="opacity: 0;">
+                    <h3 class="fw-bold mb-3 preview-section-title">⭐ Skills</h3>
+                    <div class="d-flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get template color from data attribute (✅ NO Jinja errors)
+        const templateColor = document.querySelector('[data-template-color]').dataset.templateColor;
+        
+        // Apply colors safely
+        document.querySelectorAll('.template-color-text, .template-color-text-live, .template-color-btn').forEach(el => {
+            el.style.color = templateColor;
+        });
+        document.querySelector('.template-preview').style.background = templateColor;
+        document.querySelectorAll('.preview-section-title').forEach(el => {
+            el.style.color = 'white';
+            el.style.borderBottom = '3px solid rgba(255,255,255,0.3)';
+            el.style.paddingBottom = '10px';
+        });
+        document.querySelectorAll('.preview-text').forEach(el => {
+            el.style.color = 'white';
+            el.style.textShadow = '1px 1px 2px rgba(0,0,0,0.3)';
+        });
+
+        // LIVE PREVIEW UPDATE
+        function updatePreview() {
+            const personalInfo = document.getElementById('personal_info').value;
+            document.getElementById('preview-personal').innerHTML = 
+                personalInfo.replace(/\n/g, '<br>') || 
+                'Phone: +91-XXXXXXX<br>Email: guna@example.com<br>LinkedIn: linkedin.com/in/guna';
+            
+            document.getElementById('preview-name').innerText = 
+                personalInfo.split('\n')[0] || 'Guna S';
+            
+            // Education
+            const edu = document.getElementById('education').value;
+            const eduDiv = document.getElementById('preview-education').querySelector('div');
+            if (edu) {
+                eduDiv.innerHTML = edu.replace(/\n/g, '<br>');
+                document.getElementById('preview-education').style.opacity = '1';
+            } else {
+                document.getElementById('preview-education').style.opacity = '0';
+            }
+            
+            // Experience
+            const exp = document.getElementById('experience').value;
+            const expDiv = document.getElementById('preview-experience').querySelector('div');
+            if (exp) {
+                expDiv.innerHTML = exp.replace(/\n/g, '<br>');
+                document.getElementById('preview-experience').style.opacity = '1';
+            } else {
+                document.getElementById('preview-experience').style.opacity = '0';
+            }
+            
+            // Skills
+            const skills = document.getElementById('skills').value;
+            const skillsDiv = document.getElementById('preview-skills').querySelector('div');
+            if (skills) {
+                skillsDiv.innerHTML = skills.split('\n')
+                    .filter(s => s.trim())
+                    .map(s => `<span class="badge bg-light text-dark px-3 py-1 fw-semibold">${s.trim()}</span>`)
+                    .join('');
+                document.getElementById('preview-skills').style.opacity = '1';
+            } else {
+                document.getElementById('preview-skills').style.opacity = '0';
+            }
+        }
+
+        // Real-time updates
+        document.querySelectorAll('textarea').forEach(el => {
+            el.addEventListener('input', updatePreview);
+        });
+        updatePreview(); // Initial load
+    </script>
+</body>
+</html>

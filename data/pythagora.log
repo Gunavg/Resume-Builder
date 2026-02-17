@@ -1,0 +1,70 @@
+2026-02-17T17:22:27.486Z INFO Is remote: false
+2026-02-17T17:22:27.488Z INFO Starting Local. Installation path: e:\GUNA\Guna\3rd year\6th sem\Digital\Food Website
+2026-02-17T17:22:27.489Z INFO [MainProvider] Creating new MainProvider instance...
+2026-02-17T17:22:27.491Z INFO [TabsManager] Code view listener set up at initialization
+2026-02-17T17:22:27.493Z INFO Installation path exists: e:\GUNA\Guna\3rd year\6th sem\Digital\Food Website
+2026-02-17T17:22:27.494Z INFO Initializing database with URL: file:e:\GUNA\Guna\3rd year\6th sem\Digital\Food Website\pythagora-core\data\database\pythagora.db
+2026-02-17T17:22:27.498Z INFO Database file exists, skipping prisma generate/push for faster startup
+2026-02-17T17:22:27.499Z INFO Database initialized successfully
+2026-02-17T17:22:27.503Z INFO [Migration] Checking for database migration...
+2026-02-17T17:22:27.568Z INFO [Migration] No migration needed
+2026-02-17T17:23:06.460Z INFO Closing entire Pythagora extension...
+2026-02-17T17:23:06.470Z ERROR Error closing extension
+Error: Canceled
+Stack: Canceled: Canceled
+	at new rU (file:///c:/Users/Admin/AppData/Local/Programs/Microsoft%20VS%20Code/c3a26841a8/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:29:120928)
+	at LE.U (file:///c:/Users/Admin/AppData/Local/Programs/Microsoft%20VS%20Code/c3a26841a8/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:29:125538)
+	at r.<computed>.n.charCodeAt.r.<computed> (file:///c:/Users/Admin/AppData/Local/Programs/Microsoft%20VS%20Code/c3a26841a8/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:29:123032)
+	at CA.g (file:///c:/Users/Admin/AppData/Local/Programs/Microsoft%20VS%20Code/c3a26841a8/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:116:41231)
+	at CA.executeCommand (file:///c:/Users/Admin/AppData/Local/Programs/Microsoft%20VS%20Code/c3a26841a8/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:116:40735)
+	at Object.executeCommand (file:///c:/Users/Admin/AppData/Local/Programs/Microsoft%20VS%20Code/c3a26841a8/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:213:104946)
+	at closeEntirePythagoraExtension (c:\Users\Admin\.vscode\extensions\pythagoratechnologies.pythagora-vs-code-2.6.19\out\extension.js:542:31)
+	at Object.deactivate (c:\Users\Admin\.vscode\extensions\pythagoratechnologies.pythagora-vs-code-2.6.19\out\extension.js:409:15)
+	at pee.eb (file:///c:/Users/Admin/AppData/Local/Programs/Microsoft%20VS%20Code/c3a26841a8/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:120:11880)
+	at file:///c:/Users/Admin/AppData/Local/Programs/Microsoft%20VS%20Code/c3a26841a8/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:120:10030
+	at Array.map (<anonymous>)
+	at pee.$ (file:///c:/Users/Admin/AppData/Local/Programs/Microsoft%20VS%20Code/c3a26841a8/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:120:10018)
+	at pee.terminate (file:///c:/Users/Admin/AppData/Local/Programs/Microsoft%20VS%20Code/c3a26841a8/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:120:10261)
+	at nR.terminate (file:///c:/Users/Admin/AppData/Local/Programs/Microsoft%20VS%20Code/c3a26841a8/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:122:914)
+	at zr (file:///c:/Users/Admin/AppData/Local/Programs/Microsoft%20VS%20Code/c3a26841a8/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:405:11144)
+	at MessagePortMain.<anonymous> (file:///c:/Users/Admin/AppData/Local/Programs/Microsoft%20VS%20Code/c3a26841a8/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:405:7611)
+	at MessagePortMain.emit (node:events:519:28)
+	at MessagePortMain._internalPort.emit (node:electron/js2c/utility_init:2:2959)
+Extra context: {
+  "message": "Canceled"
+}
+2026-02-17T17:23:33.502Z INFO Is remote: false
+2026-02-17T17:23:33.514Z INFO Starting Local. Installation path: e:\GUNA\Guna\3rd year\6th sem\Digital\Food Website
+2026-02-17T17:23:33.529Z INFO [MainProvider] Creating new MainProvider instance...
+2026-02-17T17:23:33.539Z INFO [TabsManager] Code view listener set up at initialization
+2026-02-17T17:23:33.543Z INFO Installation path exists: e:\GUNA\Guna\3rd year\6th sem\Digital\Food Website
+2026-02-17T17:23:33.546Z INFO Initializing database with URL: file:e:\GUNA\Guna\3rd year\6th sem\Digital\Food Website\pythagora-core\data\database\pythagora.db
+2026-02-17T17:23:33.560Z INFO Database file exists, skipping prisma generate/push for faster startup
+2026-02-17T17:23:33.562Z INFO Database initialized successfully
+2026-02-17T17:23:33.565Z INFO [Migration] Checking for database migration...
+2026-02-17T17:23:33.765Z INFO [Migration] No migration needed
+2026-02-17T17:23:37.125Z INFO Closing entire Pythagora extension...
+2026-02-17T17:23:37.185Z ERROR Error closing extension
+Error: Canceled
+Stack: Canceled: Canceled
+	at new rU (file:///c:/Users/Admin/AppData/Local/Programs/Microsoft%20VS%20Code/c3a26841a8/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:29:120928)
+	at LE.U (file:///c:/Users/Admin/AppData/Local/Programs/Microsoft%20VS%20Code/c3a26841a8/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:29:125538)
+	at r.<computed>.n.charCodeAt.r.<computed> (file:///c:/Users/Admin/AppData/Local/Programs/Microsoft%20VS%20Code/c3a26841a8/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:29:123032)
+	at CA.g (file:///c:/Users/Admin/AppData/Local/Programs/Microsoft%20VS%20Code/c3a26841a8/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:116:41231)
+	at CA.executeCommand (file:///c:/Users/Admin/AppData/Local/Programs/Microsoft%20VS%20Code/c3a26841a8/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:116:40735)
+	at Object.executeCommand (file:///c:/Users/Admin/AppData/Local/Programs/Microsoft%20VS%20Code/c3a26841a8/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:213:104946)
+	at closeEntirePythagoraExtension (c:\Users\Admin\.vscode\extensions\pythagoratechnologies.pythagora-vs-code-2.6.19\out\extension.js:542:31)
+	at Object.deactivate (c:\Users\Admin\.vscode\extensions\pythagoratechnologies.pythagora-vs-code-2.6.19\out\extension.js:409:15)
+	at pee.eb (file:///c:/Users/Admin/AppData/Local/Programs/Microsoft%20VS%20Code/c3a26841a8/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:120:11880)
+	at file:///c:/Users/Admin/AppData/Local/Programs/Microsoft%20VS%20Code/c3a26841a8/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:120:10030
+	at Array.map (<anonymous>)
+	at pee.$ (file:///c:/Users/Admin/AppData/Local/Programs/Microsoft%20VS%20Code/c3a26841a8/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:120:10018)
+	at pee.terminate (file:///c:/Users/Admin/AppData/Local/Programs/Microsoft%20VS%20Code/c3a26841a8/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:120:10261)
+	at nR.terminate (file:///c:/Users/Admin/AppData/Local/Programs/Microsoft%20VS%20Code/c3a26841a8/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:122:914)
+	at zr (file:///c:/Users/Admin/AppData/Local/Programs/Microsoft%20VS%20Code/c3a26841a8/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:405:11144)
+	at MessagePortMain.<anonymous> (file:///c:/Users/Admin/AppData/Local/Programs/Microsoft%20VS%20Code/c3a26841a8/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:405:7611)
+	at MessagePortMain.emit (node:events:519:28)
+	at MessagePortMain._internalPort.emit (node:electron/js2c/utility_init:2:2959)
+Extra context: {
+  "message": "Canceled"
+}

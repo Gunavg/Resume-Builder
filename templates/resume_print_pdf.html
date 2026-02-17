@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ resume.title or 'Resume' }}</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 1.8cm 1.5cm;
+        }
+        body {
+            font-family: 'Helvetica', 'Arial', sans-serif;
+            font-size: 11pt;
+            line-height: 1.4;
+            color: #111;
+        }
+        h1 {
+            color: #1e3c72;
+            font-size: 22pt;
+            margin: 0 0 8px 0;
+            text-align: center;
+        }
+        h3 {
+            color: #1e3c72;
+            font-size: 14pt;
+            border-bottom: 1.5px solid #1e3c72;
+            margin: 18px 0 8px 0;
+            padding-bottom: 4px;
+        }
+        .contact {
+            text-align: center;
+            font-size: 10pt;
+            color: #444;
+            margin-bottom: 20px;
+        }
+        .section-content {
+            margin-bottom: 12px;
+        }
+        ul {
+            margin: 6px 0 12px 18px;
+            padding-left: 0;
+        }
+        li {
+            margin-bottom: 4px;
+        }
+        .strong {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>{{ resume.personal_info.split('\n')[0].strip() or 'Your Name' }}</h1>
+
+    <div class="contact">
+        {{ resume.personal_info.replace('\n', '  •  ') | safe }}
+    </div>
+
+    {% if resume.education %}
+    <h3>Education</h3>
+    <div class="section-content">{{ resume.education | replace('\n', '<br>') | safe }}</div>
+    {% endif %}
+
+    {% if resume.experience %}
+    <h3>Experience</h3>
+    <div class="section-content">{{ resume.experience | replace('\n', '<br>') | safe }}</div>
+    {% endif %}
+
+    {% if resume.skills %}
+    <h3>Skills</h3>
+    <div class="section-content">{{ resume.skills | replace('\n', ' • ') | safe }}</div>
+    {% endif %}
+
+</body>
+</html>

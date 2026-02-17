@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ resume.title }} - Resume</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white d-flex justify-content-between">
+                        <h4>{{ resume.title }}</h4>
+                        <div>
+                            <a href="{{ url_for('dashboard') }}" class="btn btn-outline-light btn-sm">Dashboard</a>
+                        </div>
+                    </div>
+                    <div class="card-body p-5">
+                        <div class="text-center mb-5">
+                            <h1 class="display-4 fw-bold text-primary mb-2">{{ resume.personal_info.split('\n')[0] if resume.personal_info else 'Your Name' }}</h1>
+                            <div class="lead">{{ resume.personal_info.replace('\n', '<br>')|safe if resume.personal_info else '' }}</div>
+                        </div>
+                        
+                        {% if resume.education %}
+                        <h3 class="mb-4" style="color: #1e3c72; border-bottom: 3px solid #1e3c72; padding-bottom: 10px;">Education</h3>
+                        <div class="mb-5">{{ resume.education.replace('\n', '<br>')|safe }}</div>
+                        {% endif %}
+                        
+                        {% if resume.experience %}
+                        <h3 class="mb-4" style="color: #1e3c72; border-bottom: 3px solid #1e3c72; padding-bottom: 10px;">Experience</h3>
+                        <div class="mb-5">{{ resume.experience.replace('\n', '<br>')|safe }}</div>
+                        {% endif %}
+                        
+                        {% if resume.skills %}
+                        <h3 class="mb-4" style="color: #1e3c72; border-bottom: 3px solid #1e3c72; padding-bottom: 10px;">Skills</h3>
+                        <div>{{ resume.skills.replace('\n', '<br>')|safe }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="card-footer text-center bg-light">
+                        
+                        <a href="{{ url_for('resume_download_pdf', resume_id=resume.id) }}" class="btn btn-success btn-lg">
+                            <i class="fas fa-file-pdf me-2"></i>Download PDF
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
